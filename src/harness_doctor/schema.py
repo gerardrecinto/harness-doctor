@@ -10,7 +10,8 @@ from pathlib import Path
 from .model import Node, parse
 from .rules import ERROR, Finding
 
-BASE = "https://raw.githubusercontent.com/harness/harness-schema/main/v0/{}.json"
+SCHEMA_REVISION = "d18dff9e574626c798824496c2bce320172181fe"
+BASE = "https://raw.githubusercontent.com/harness/harness-schema/{}/v0/{}.json"
 KINDS = {"pipeline", "template", "trigger"}
 
 
@@ -20,10 +21,12 @@ def _cache_dir() -> Path:
 
 
 def load_schema(kind: str) -> dict:
-    cached = _cache_dir() / f"{kind}.json"
+    if kind not in KINDS:
+        raise ValueError(f"unsupported Harness schema kind: {kind}")
+    cached = _cache_dir() / SCHEMA_REVISION / f"{kind}.json"
     if not cached.exists():
         cached.parent.mkdir(parents=True, exist_ok=True)
-        with urllib.request.urlopen(BASE.format(kind), timeout=60) as resp:
+        with urllib.request.urlopen(BASE.format(SCHEMA_REVISION, kind), timeout=60) as resp:
             cached.write_bytes(resp.read())
     return json.loads(cached.read_text())
 

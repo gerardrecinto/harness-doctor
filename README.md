@@ -145,7 +145,7 @@ examples/bad/workflow.yml
     14  error    GA003  ${{ github.event.pull_request.title }} is interpolated into a script
 ```
 
-Jenkins checks read the Groovy text, not a parsed model, so they target declarative pipelines written in the usual style; a Jenkinsfile that builds its stages dynamically can hide a finding. Suppress one with `// harness-doctor: ignore JK002` above the line. `harness-doctor schema` validates Harness files only and skips the rest.
+Jenkins checks read the Groovy text, not a parsed model, so they target declarative pipelines written in the usual style; a Jenkinsfile that builds its stages dynamically can hide a finding. Suppress one with `// harness-doctor: ignore JK002` above the line. `harness-doctor schema` validates Harness files only and skips the rest. It downloads schemas from `harness-schema` commit `d18dff9e574626c798824496c2bce320172181fe` and caches them under that revision so schema updates are explicit and reproducible.
 
 </details>
 
