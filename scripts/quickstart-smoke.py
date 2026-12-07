@@ -15,7 +15,7 @@ assert site_commands == commands, "site and README install instructions diverged
 url = "https://github.com/gerardrecinto/harness-doctor"
 assert commands.count(url) == 1, "README quick start needs one clone command"
 # Test this PR's tree, not a different revision fetched from main.
-commands = commands.replace(url, '"' + str(root) + '"')
+commands = commands.replace(url, '"' + str(root) + '" harness-doctor')
 # A local clone only sees committed changes; build the checkout's documentation
 # with the CLI source at the same commit in CI.
 with tempfile.TemporaryDirectory(prefix="harness-quickstart-") as directory:
