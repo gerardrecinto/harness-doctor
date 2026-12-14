@@ -9,7 +9,9 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const site = await mkdtemp(join(tmpdir(), 'harness-site-'));
 await mkdir(join(site, 'py'));
 await mkdir(join(site, 'examples'));
-await copyFile(join(root, 'site/index.html'), join(site, 'index.html'));
+for (const name of ['index.html', 'anime.umd.min.js', 'wow.js', 'wow.css']) {
+  await copyFile(join(root, `site/${name}`), join(site, name));
+}
 for (const name of ['__init__', 'model', 'rules', 'ci', 'engine', 'report']) {
   await copyFile(join(root, `src/harness_doctor/${name}.py`), join(site, `py/${name}.py`));
 }
