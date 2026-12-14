@@ -27,7 +27,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir -p _site/py _site/examples
-          cp site/index.html site/og.png _site/
+          cp site/index.html site/og.png site/anime.umd.min.js site/anime.LICENSE.md site/wow.js site/wow.css _site/
           for f in __init__ model rules ci engine report; do cp src/harness_doctor/$f.py _site/py/; done
           cp examples/bad/deploy.yaml _site/examples/bad.yaml
           cp examples/good/deploy.yaml _site/examples/good.yaml
